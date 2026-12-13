@@ -13,6 +13,9 @@ function fail(res, status, message) {
 function publicOrder(order) {
   return {
     orderNumber: order.orderNumber,
+    subtotal: order.subtotal,
+    deliveryCharge: order.deliveryCharge,
+    deliveryArea: order.customer?.deliveryArea || "",
     total: order.total,
     status: order.status,
     productTitle: order.productTitle

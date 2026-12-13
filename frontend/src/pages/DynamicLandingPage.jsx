@@ -667,7 +667,69 @@ export default function DynamicLandingPage() {
                 <Check size={42}/>
                 <h2>আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে!</h2>
                 <p>অর্ডার নম্বর: <strong>{orderSuccess.orderNumber}</strong></p>
-                <p>সর্বমোট: <strong>{money(orderSuccess.total)}</strong></p>
+
+                <div className="mpl-confirmed-price-breakdown"
+                  style={{
+                    maxWidth: 420,
+                    margin: "22px auto",
+                    padding: 20,
+                    border: "1px solid #dbe9df",
+                    borderRadius: 14,
+                    background: "#f8fcf9",
+                    textAlign: "left"
+                  }}
+                >
+                  <div style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    gap: 12,
+                    marginBottom: 12
+                  }}>
+                    <span>পণ্যের মূল্য</span>
+                    <strong>
+                      {orderSuccess.subtotal == null
+                        ? "—"
+                        : money(orderSuccess.subtotal)}
+                    </strong>
+                  </div>
+
+                  <div style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    gap: 12,
+                    marginBottom: 12
+                  }}>
+                    <span>
+                      ডেলিভারি চার্জ
+                      {orderSuccess.deliveryArea === "inside"
+                        ? " (ঢাকার ভিতরে)"
+                        : orderSuccess.deliveryArea === "outside"
+                        ? " (ঢাকার বাইরে)"
+                        : ""}
+                    </span>
+                    <strong>
+                      {orderSuccess.deliveryCharge == null
+                        ? "—"
+                        : money(orderSuccess.deliveryCharge)}
+                    </strong>
+                  </div>
+
+                  <div style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: 12,
+                    paddingTop: 13,
+                    borderTop: "1px solid #dbe9df",
+                    fontWeight: 800,
+                    fontSize: 19,
+                    color: "#166534"
+                  }}>
+                    <span>সর্বমোট প্রদেয়</span>
+                    <strong>{money(orderSuccess.total)}</strong>
+                  </div>
+                </div>
+
                 <p>স্ট্যাটাস: Pending Confirmation</p>
                 <a href="/">ওয়েবসাইটে ফিরে যান</a>
               </div>
