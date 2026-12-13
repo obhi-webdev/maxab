@@ -211,9 +211,9 @@ export default function DynamicLandingPage() {
 
   const delivery = {
     ...(page.delivery || {}),
-    freeDelivery: true,
-    insideDhaka: 0,
-    outsideDhaka: 0
+    freeDelivery: false,
+    insideDhaka: 100,
+    outsideDhaka: 150
   };
   const features = (page.features || [])
     .filter(Boolean);

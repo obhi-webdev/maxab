@@ -80,8 +80,9 @@ export async function createLandingOrder(req, res, next) {
     }
 
     const subtotal = Math.round(unitPrice * quantity * 100) / 100;
-    // TEMPORARY POLICY: Free home delivery on all landing orders.
-    const charge = 0;
+    // Fixed landing page delivery charges.
+    // The server remains authoritative for order totals.
+    const charge = area === "inside" ? 100 : 150;
 
     if (!Number.isFinite(charge) || charge < 0) {
       return fail(res, 409, "Delivery charge is unavailable");

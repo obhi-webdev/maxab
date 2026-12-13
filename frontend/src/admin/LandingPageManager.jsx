@@ -17,9 +17,9 @@ const emptyForm = {
   videoUrl: "",
   regularPrice: "",
   salePrice: "",
-  freeDelivery: true,
-  insideDhaka: "70",
-  outsideDhaka: "130",
+  freeDelivery: false,
+  insideDhaka: "100",
+  outsideDhaka: "150",
   cashOnDelivery: true,
   metaTitle: "",
   metaDescription: "",
@@ -77,9 +77,9 @@ function toForm(page) {
     videoUrl: page.video?.url || "",
     regularPrice: String(page.pricing?.regularPrice ?? ""),
     salePrice: String(page.pricing?.salePrice ?? ""),
-    freeDelivery: Boolean(page.delivery?.freeDelivery),
-    insideDhaka: String(page.delivery?.insideDhaka ?? 70),
-    outsideDhaka: String(page.delivery?.outsideDhaka ?? 130),
+    freeDelivery: false,
+    insideDhaka: "100",
+    outsideDhaka: "150",
     cashOnDelivery: page.delivery?.cashOnDelivery !== false,
     metaTitle: page.seo?.metaTitle || "",
     metaDescription: page.seo?.metaDescription || "",
@@ -101,9 +101,9 @@ function toPayload(form) {
       currency: "BDT",
     },
     delivery: {
-      freeDelivery: true,
-      insideDhaka: Number(form.insideDhaka || 0),
-      outsideDhaka: Number(form.outsideDhaka || 0),
+      freeDelivery: false,
+      insideDhaka: 100,
+      outsideDhaka: 150,
       cashOnDelivery: form.cashOnDelivery,
     },
     seo: {
@@ -469,7 +469,7 @@ export default function LandingPageManager() {
           </label>
 
           <label className="lp-check">
-            <input type="checkbox" checked={form.freeDelivery}
+            <input type="checkbox" checked={false} disabled
               onChange={e => change("freeDelivery", e.target.checked)}/>
             Free Delivery
           </label>
@@ -478,12 +478,12 @@ export default function LandingPageManager() {
             <div className="lp-grid-two">
               <label className="lp-field">
                 Inside Dhaka (৳)
-                <input type="number" min="0" value={form.insideDhaka}
+                <input type="number" min="0" value="100" disabled
                   onChange={e => change("insideDhaka", e.target.value)}/>
               </label>
               <label className="lp-field">
                 Outside Dhaka (৳)
-                <input type="number" min="0" value={form.outsideDhaka}
+                <input type="number" min="0" value="150" disabled
                   onChange={e => change("outsideDhaka", e.target.value)}/>
               </label>
             </div>
